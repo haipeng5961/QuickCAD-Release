@@ -1,0 +1,7 @@
+{
+    "version":  "1.0.2",
+    "notes":  "新增顶部对比栏旧图A/新图B一键显隐开关、鼠标点选关闭图元所在图层(LAYOFF/Ctrl+Z撤销)，含外部参照裁剪与SHX矢量字体全量修复",
+    "zipUrl":  "QuickCAD.zip",
+    "releasedAt":  "2026-12-22 09:26:52",
+    "sizeMB":  0.35
+}
