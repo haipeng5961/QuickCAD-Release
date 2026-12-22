@@ -20,8 +20,8 @@
 <body>
   <div class="card">
     <h1>QuickCAD 天正极速看图 &amp; 图纸对比</h1>
-    <div class="meta"><span class="badge">v1.0.5</span> 0.49 MB ｜ 发布时间：2026-12-22 18:48:29 ｜ 支持 Win10/11 + 64位 AutoCAD 2015~2026+ &amp; 天正</div>
-    <div class="notes"><strong>本版更新内容：</strong><br/>v1.0.5：新增查找文字结果编号与图面自适应编号小红旗定位（支持全图/局部随图缩放、上下导航、点击红旗反向联动与一键清除）；根治 AutoCAD 2020 + 天正 V8 打开图纸 504 网关超时（隐藏桌面弹窗哨兵全生命周期常驻、主线程 Control.BeginInvoke 可靠唤醒、补全防弹窗系统变量及阶段诊断与自动重置）。</div>
+    <div class="meta"><span class="badge">v1.0.6</span> 0.49 MB ｜ 发布时间：2026-12-22 19:40:31 ｜ 支持 Win10/11 + 64位 AutoCAD 2015~2026+ &amp; 天正</div>
+    <div class="notes"><strong>本版更新内容：</strong><br/>v1.0.6：根治大目录/多外部参照图纸在 side-db:extract 阶段触发 120s 超时的问题（移除全目录树递归扫描、拦截离线网络盘并增加 90s 软时间护栏）；新增开软件后台自动静默预热天正引擎；彻底修复 Revit/CAD 导出图纸的 \U+XXXX / \M+nXXXX / %% 文字乱码与重叠（缓存升级 qcadb-v10 自动刷新）。</div>
     <p><a class="btn" href="QuickCAD.zip">下载 QuickCAD 安装包 (QuickCAD.zip · 0.49 MB)</a></p>
     <h3>首次安装（无需 Node.js / 无需管理员权限）</h3>
     <ol>
