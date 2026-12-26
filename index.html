@@ -3,32 +3,537 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>QuickCAD 天正极速看图与图纸对比 - 下载与更新</title>
+  <title>QuickCAD 天正极速看图与图纸对比 - v1.1.4 下载</title>
+  <meta name="description" content="更轻快、更顺手的施工图看图与图纸对比工具：WebGL GPU 加速看百万级大图、像素级红绿叠图与卷帘对比、外部参照 1ms 瞬时卸载、一键导出天正 T3。" />
   <style>
-    body { font-family: "Microsoft YaHei", system-ui, sans-serif; background: #0f1217; color: #e6ebf2; margin: 0; padding: 40px 16px; }
-    .card { max-width: 680px; margin: 0 auto; background: #1b1f27; border: 1px solid #2c3340; border-radius: 12px; box-shadow: 0 12px 36px rgba(0,0,0,.45); padding: 30px 32px; }
-    h1 { margin: 0 0 8px; font-size: 24px; color: #fff; }
-    .meta { color: #8f9bb0; font-size: 13px; margin-bottom: 18px; }
-    .badge { display: inline-block; background: rgba(47,129,247,.2); color: #79b8ff; border: 1px solid #2f81f7; font-weight: 600; padding: 2px 10px; border-radius: 999px; font-size: 12px; margin-right: 8px; }
-    .notes { background: #14171c; border-left: 4px solid #1f9d6c; padding: 12px 16px; border-radius: 6px; margin-bottom: 22px; line-height: 1.65; }
-    .btn { display: inline-block; background: #2f81f7; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 26px; border-radius: 8px; }
-    .btn:hover { background: #3b8eff; }
-    ol { line-height: 1.9; color: #c9d4e5; padding-left: 20px; }
-    code { background: #262e3d; padding: 2px 6px; border-radius: 4px; color: #67e8f9; font-size: 12px; }
+    :root {
+      --bg: #0c1017;
+      --surface: #141923;
+      --surface-2: #19202d;
+      --border: #263042;
+      --text: #e6ebf2;
+      --muted: #93a1b8;
+      --dim: #6f7d95;
+      --blue: #2f81f7;
+      --blue-hover: #4091ff;
+      --cyan: #22d3ee;
+      --green: #1f9d6c;
+      --green-soft: rgba(31, 157, 108, 0.16);
+      --amber: #f5b942;
+      --amber-soft: rgba(245, 185, 66, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 50% -120px, rgba(34, 211, 238, 0.14), transparent 65%),
+        radial-gradient(700px 380px at 85% 12%, rgba(47, 129, 247, 0.10), transparent 60%),
+        var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 18px 64px;
+    }
+    .hero {
+      text-align: center;
+      padding: 36px 24px 32px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(25, 32, 45, 0.88), rgba(20, 25, 35, 0.94));
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.48);
+    }
+    .logo {
+      width: 76px;
+      height: 76px;
+      display: inline-block;
+      filter: drop-shadow(0 8px 22px rgba(34, 211, 238, 0.25));
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      letter-spacing: -0.2px;
+      color: #fff;
+    }
+    .subtitle {
+      margin: 0 auto 18px;
+      max-width: 620px;
+      font-size: 15px;
+      color: #b7c3d6;
+    }
+    .subtitle span {
+      color: #8f9db5;
+      font-size: 14px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #c9d4e5;
+    }
+    .badge.ver {
+      background: rgba(47, 129, 247, 0.18);
+      border-color: rgba(47, 129, 247, 0.65);
+      color: #82bfff;
+    }
+    .badge.free {
+      background: var(--green-soft);
+      border-color: rgba(31, 157, 108, 0.55);
+      color: #7ee2b8;
+    }
+    .badge.gpu {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.45);
+      color: #7be8fa;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 26px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2f81f7, #1d6be0);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(47, 129, 247, 0.35);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, #4091ff, #2778f0); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: #344158;
+      color: #d7e0ee;
+      font-size: 13.5px;
+      padding: 0 18px;
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.10); border-color: #4a5a78; }
+    .copy-tip {
+      min-height: 18px;
+      font-size: 12px;
+      color: #7ee2b8;
+      margin-bottom: 4px;
+    }
+    .hero-meta {
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .section {
+      margin-top: 26px;
+    }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--cyan), var(--blue));
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 18px 16px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .feat-card:hover {
+      border-color: #3a4a66;
+      transform: translateY(-2px);
+    }
+    .feat-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      font-size: 17px;
+      background: rgba(47, 129, 247, 0.14);
+      border: 1px solid rgba(47, 129, 247, 0.28);
+      margin-bottom: 10px;
+    }
+    .feat-card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #f2f6fc;
+    }
+    .feat-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .notes-panel {
+      border-left: 4px solid var(--green);
+    }
+    .notes-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: #ced8e8;
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+    .req-panel {
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 185, 66, 0.38);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      color: #e9d9b2;
+    }
+    .req-panel strong { color: #ffd67a; }
+    .req-panel p { margin: 6px 0 0; color: #ddd1b6; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+    .install-steps {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: #ced8e8;
+      font-size: 13.5px;
+      line-height: 1.9;
+    }
+    .shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .sc-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 12.5px;
+      color: #c9d4e5;
+    }
+    kbd, code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Courier New", monospace;
+      font-size: 11.5px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #232c3d;
+      border: 1px solid #354159;
+      color: #7ee8fa;
+      white-space: nowrap;
+    }
+
+    .faq details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .faq summary {
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #edf2fa;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--muted); font-size: 16px; }
+    .faq details[open] summary::after { content: "−"; color: var(--cyan); }
+    .faq .faq-body {
+      padding: 0 16px 14px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 10px;
+    }
+
+    .footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.8;
+    }
+    @media (max-width: 820px) {
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 20px 12px 44px; }
+      .hero { padding: 26px 16px 24px; }
+      h1 { font-size: 23px; }
+      .features { grid-template-columns: 1fr; }
+      .shortcuts { grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>QuickCAD 天正极速看图 &amp; 图纸对比</h1>
-    <div class="meta"><span class="badge">v1.1.4</span> 0.81 MB ｜ 发布时间：2026-12-26 14:53:48 ｜ 支持 Win10/11 + 64位 AutoCAD 2015~2026+ &amp; 天正</div>
-    <div class="notes"><strong>本版更新内容：</strong><br/>1. 新增档位1代码保护（前端JS压缩混淆并内嵌于主程序，C#符号混淆与字符串加密）；2. 外部参照GPU瞬时卸载/恢复（1ms）与增量单参照极速重载/加载；3. 新增「细线/原宽」实时切换开关（快捷键L，默认细线并保留实心箭头）；4. 天正目录支持注册表与AutoCAD Profile自动探测（适配任意自定义安装路径）；5. 欢迎页排版优化、最近打开滚动条、意见反馈与赞赏支持弹窗、顶栏图标精简与版本号前置。</div>
-    <p><a class="btn" href="QuickCAD.zip">下载 QuickCAD 安装包 (QuickCAD.zip · 0.81 MB)</a></p>
-    <h3>首次安装（无需 Node.js / 无需管理员权限）</h3>
-    <ol>
-      <li>下载上方 ZIP 压缩包并<strong>全部解压</strong>；</li>
-      <li>双击解压目录里的 <code>一键安装.bat</code>（自动生成桌面快捷方式 + 注册 <code>.dwg</code> 右键菜单「用 QuickCAD 快速看图」）；</li>
-      <li>以后直接双击桌面图标或在任意 <code>.dwg</code> 上右键打开，有新版本时软件右上角会自动提示一键更新。</li>
-    </ol>
-  </div>
+  <main class="wrap">
+    <header class="hero">
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" aria-label="QuickCAD Logo">
+        <defs>
+          <linearGradient id="bgGrad" x1="20" y1="12" x2="236" y2="244" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#0F1B33"/>
+            <stop offset="55%" stop-color="#132544"/>
+            <stop offset="100%" stop-color="#0B1324"/>
+          </linearGradient>
+          <linearGradient id="borderGrad" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.65"/>
+            <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#34D399" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="qGrad" x1="58" y1="54" x2="196" y2="202" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#60A5FA"/>
+            <stop offset="48%" stop-color="#22D3EE"/>
+            <stop offset="100%" stop-color="#34D399"/>
+          </linearGradient>
+          <radialGradient id="glowGrad" cx="50%" cy="46%" r="48%">
+            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bgGrad)"/>
+        <rect x="8" y="8" width="240" height="240" rx="52" stroke="url(#borderGrad)" stroke-width="3"/>
+        <circle cx="128" cy="120" r="96" fill="url(#glowGrad)"/>
+        <g stroke="#38BDF8" stroke-opacity="0.09" stroke-width="1.5">
+          <line x1="64" y1="36" x2="64" y2="220"/><line x1="128" y1="36" x2="128" y2="220"/><line x1="192" y1="36" x2="192" y2="220"/>
+          <line x1="36" y1="64" x2="220" y2="64"/><line x1="36" y1="128" x2="220" y2="128"/><line x1="36" y1="192" x2="220" y2="192"/>
+        </g>
+        <g transform="rotate(-10 112 118)">
+          <rect x="46" y="54" width="118" height="118" rx="14" stroke="#FF5A5F" stroke-opacity="0.72" stroke-width="5.5" fill="#FF5A5F" fill-opacity="0.08"/>
+        </g>
+        <g transform="rotate(8 142 134)">
+          <rect x="92" y="84" width="118" height="118" rx="14" stroke="#34D399" stroke-opacity="0.78" stroke-width="5.5" fill="#34D399" fill-opacity="0.08"/>
+        </g>
+        <circle cx="126" cy="122" r="56" stroke="#09101E" stroke-opacity="0.72" stroke-width="32"/>
+        <circle cx="126" cy="122" r="56" stroke="url(#qGrad)" stroke-width="22" stroke-linecap="round"/>
+        <line x1="154" y1="150" x2="202" y2="198" stroke="#09101E" stroke-opacity="0.72" stroke-width="30" stroke-linecap="round"/>
+        <line x1="154" y1="150" x2="202" y2="198" stroke="url(#qGrad)" stroke-width="20" stroke-linecap="round"/>
+        <g stroke="#E0F7FF" stroke-opacity="0.92" stroke-width="4" stroke-linecap="round">
+          <line x1="126" y1="96" x2="126" y2="148"/><line x1="100" y1="122" x2="152" y2="122"/>
+        </g>
+        <circle cx="126" cy="122" r="8" fill="#0B1324" stroke="#22D3EE" stroke-width="4"/>
+        <circle cx="202" cy="198" r="5.5" fill="#ECFEFF"/>
+      </svg>
+
+      <h1>QuickCAD 天正极速看图 &amp; 图纸对比</h1>
+      <p class="subtitle">更轻快、更顺手的施工图看图与图纸对比工具<br><span>流畅看大图 · 一眼查改图 · 参照秒卸秒装 · 一键导 T3</span></p>
+
+      <div class="badges">
+        <span class="badge ver">v1.1.4</span>
+        <span class="badge free">免费无广告</span>
+        <span class="badge">仅 0.81 MB</span>
+        <span class="badge gpu">WebGL GPU 加速</span>
+        <span class="badge">原厂天正内核</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="QuickCAD.zip">立即下载 QuickCAD v1.1.4（0.81 MB）</a>
+        <button id="btnCopyUrl" type="button" class="btn btn-secondary">复制下载页链接（手机发到电脑下）</button>
+      </div>
+      <div id="copyTip" class="copy-tip" aria-live="polite"></div>
+      <div class="hero-meta">发布时间：2026-12-26 14:53:48 ｜ Windows 10 / 11 64 位 ｜ 支持软件内自动检测更新</div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">核心亮点</h2>
+      <div class="features">
+        <article class="feat-card">
+          <div class="feat-icon">⚡</div>
+          <h3>百万级施工图 GPU 秒看</h3>
+          <p>WebGL 硬件加速渲染，完整还原天正图元、SHX 单线矢量字、填充图案、内嵌 Excel 表格及模型/布局视口。</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">🔍</div>
+          <h3>像素级红绿叠图 + 卷帘对比</h3>
+          <p>旧图红、新图绿，重合自动变灰、差异一眼锁定；支持卷帘分屏、闪烁对比、两点对齐与 Shift+拖拽实时微调。</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">🧩</div>
+          <h3>参照 1ms 瞬时卸载 &amp; 增量重载</h3>
+          <p>完整支持 XCLIP 裁剪。卸载/恢复参照仅需 1ms 不重读大图；重载单个参照走增量提取，告别漫长等待。</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">📦</div>
+          <h3>一键绑定参照导出天正 T3</h3>
+          <p>把繁琐的“绑定外部参照 + 天正导出旧版图纸”合二为一，支持当前图纸一键导出及多图批量队列处理。</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">🛠️</div>
+          <h3>专为审图打造的效率工具</h3>
+          <p>细线/原宽瞬切（保留实心箭头）、点选关图层、搜文字（含嵌入 Excel）红旗定位，以及 5 种可常驻测量标注。</p>
+        </article>
+        <article class="feat-card">
+          <div class="feat-icon">🪶</div>
+          <h3>轻量纯净 · 免费无广告</h3>
+          <p>安装包不到 1 MB，免注册免登录、无弹窗推广；支持多标签看图与历史记录，后续有新版右上角自动提示更新。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="panel notes-panel">
+        <h2 class="section-title" style="margin-bottom:6px;">v1.1.4 本版更新内容</h2>
+        <ul class="notes-list">
+          <li>新增档位1代码保护（前端JS压缩混淆并内嵌于主程序，C#符号混淆与字符串加密）</li>
+          <li>外部参照GPU瞬时卸载/恢复（1ms）与增量单参照极速重载/加载</li>
+          <li>新增「细线/原宽」实时切换开关（快捷键L，默认细线并保留实心箭头）</li>
+          <li>天正目录支持注册表与AutoCAD Profile自动探测（适配任意自定义安装路径）</li>
+          <li>欢迎页排版优化、最近打开滚动条、意见反馈与赞赏支持弹窗、顶栏图标精简与版本号前置。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="req-panel">
+        <strong>使用前提（下载前请确认）</strong>
+        <p>QuickCAD 后台静默调用本机原厂内核解析 DWG 与天正图元，不修改原图纸。请确保电脑为 <strong>Windows 10 / 11（64 位）</strong>，且已安装可正常看图的 <strong>64 位 AutoCAD（2013~2026+）及天正</strong>。若装有多个版本 CAD/天正，首次启动可自由选择，后续也可点击右上角随时切换。</p>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <h2 class="section-title">3 步极简安装</h2>
+        <ol class="install-steps">
+          <li>下载上方 <code>QuickCAD.zip</code> 并<strong>全部解压</strong>到任意文件夹；</li>
+          <li>双击解压目录里的 <code>一键安装.bat</code>（无需 Node.js、无需管理员权限，自动创建桌面快捷方式与 <code>.dwg</code> 右键菜单）；</li>
+          <li>以后双击桌面图标、拖入 <code>.dwg</code> 或在图纸上右键选择「用 QuickCAD 快速看图」即可使用。</li>
+        </ol>
+      </div>
+
+      <div class="panel">
+        <h2 class="section-title">常用快捷键速查</h2>
+        <div class="shortcuts">
+          <div class="sc-item"><span>全图居中</span><kbd>F</kbd></div>
+          <div class="sc-item"><span>细线 / 原宽切换</span><kbd>L</kbd></div>
+          <div class="sc-item"><span>点选关闭图层</span><kbd>Q</kbd></div>
+          <div class="sc-item"><span>还原初始图层</span><kbd>R</kbd></div>
+          <div class="sc-item"><span>搜索文字（含表格）</span><kbd>Ctrl+F</kbd></div>
+          <div class="sc-item"><span>切换深 / 灰 / 浅背景</span><kbd>B</kbd></div>
+          <div class="sc-item"><span>距 / 面 / 半 / 弧 / 角</span><kbd>D A C G N</kbd></div>
+          <div class="sc-item"><span>对比实时微调对齐</span><kbd>Shift+拖拽</kbd></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <h2 class="section-title">常见问题</h2>
+      <details>
+        <summary>为什么需要本机已经安装 AutoCAD / 天正？</summary>
+        <div class="faq-body">因为不同版本的天正自定义图元（门窗、轴网、尺寸、标注、填充等）只有原厂内核解析最准确，不会丢失构件或乱码。QuickCAD 只在后台静默借用本机内核提取一次几何（不会弹出 CAD 窗口），后续看图、缩放、对比与关参照全部由 WebGL GPU 毫秒级渲染。</div>
+      </details>
+      <details>
+        <summary>看图、卸载参照、测标注会修改或损坏我的原始 DWG 文件吗？</summary>
+        <div class="faq-body">不会。看图与对比全程只读打开原文件；临时卸载参照、隐藏图层、标注测量都只在当前视图生效，不会写回原 DWG。仅「导出 T3」功能会生成全新的副本文件，不会覆盖原图。</div>
+      </details>
+      <details>
+        <summary>电脑里同时装了多个版本的 CAD 和天正怎么办？</summary>
+        <div class="faq-body">QuickCAD 会通过注册表与 AutoCAD Profile 自动识别本机各版本 CAD 与任意自定义路径安装的天正。首次启动可选择常用组合并记住配置；后续若想切换，直接点击软件右上角引擎状态栏即可重新选择。</div>
+      </details>
+      <details>
+        <summary>下载或运行时弹出 Windows SmartScreen 蓝色提示怎么办？</summary>
+        <div class="faq-body">由于工具是个人独立维护、免费分享，暂未购买昂贵的商业代码签名证书，部分电脑首次运行可能会弹出「Windows 已保护你的电脑」。点击提示中的「更多信息」→「仍要运行」即可正常安装使用。</div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      QuickCAD 天正极速看图 &amp; 图纸对比 · 软件内置「意见反馈」入口，欢迎同行朋友提建议与报 Bug<br>
+      免费纯净 · 持续维护 · 感谢每一位使用与支持的朋友
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('btnCopyUrl');
+      var tip = document.getElementById('copyTip');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var url = window.location.href;
+        function ok() {
+          tip.textContent = '已复制下载页链接，发到电脑浏览器打开即可下载安装';
+          setTimeout(function () { tip.textContent = ''; }, 3200);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(ok).catch(fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = url;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); ok(); } catch (e) { tip.textContent = url; }
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
