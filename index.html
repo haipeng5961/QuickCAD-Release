@@ -148,6 +148,18 @@
       color: #7ee2b8;
       margin-bottom: 4px;
     }
+    .alt-links {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .alt-links a {
+      color: #79b8ff;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(121, 184, 255, 0.45);
+    }
+    .alt-links a:hover { color: #a5d0ff; border-bottom-color: #a5d0ff; }
+    .alt-links .sep { margin: 0 8px; color: #3a465c; }
     .hero-meta {
       font-size: 12px;
       color: var(--dim);
@@ -388,11 +400,17 @@
         <span class="badge free">免费无广告</span>
         <span class="badge">仅 0.81 MB</span>
         <span class="badge gpu">WebGL GPU 加速</span>
+        <span id="dlCountBadge" class="badge" style="display:none"></span>
       </div>
 
       <div class="cta-row">
-        <a class="btn btn-primary" href="QuickCAD.zip">立即下载 QuickCAD v1.1.4（0.81 MB）</a>
+        <a class="btn btn-primary" href="https://github.com/haipeng5961/QuickCAD-Release/releases/download/v1.1.4/QuickCAD.zip">立即下载 QuickCAD v1.1.4（0.81 MB）</a>
         <button id="btnCopyUrl" type="button" class="btn btn-secondary">复制下载页链接（手机发到电脑下）</button>
+      </div>
+      <div class="alt-links">
+        <a href="https://ghfast.top/https://github.com/haipeng5961/QuickCAD-Release/releases/download/v1.1.4/QuickCAD.zip">下载较慢？点此走国内加速镜像下载</a>
+        <span class="sep">|</span>
+        <a href="QuickCAD.zip">Pages 备用直链</a>
       </div>
       <div id="copyTip" class="copy-tip" aria-live="polite"></div>
       <div class="hero-meta">发布时间：2026-12-26 14:53:48 ｜ Windows 10 / 11 64 位 ｜ 支持软件内自动检测更新</div>
@@ -532,6 +550,29 @@
           document.body.removeChild(ta);
         }
       });
+
+      // 异步汇总 GitHub Releases 下载次数（失败或限流时静默保持隐藏）
+      var badge = document.getElementById('dlCountBadge');
+      if (badge && typeof fetch === 'function') {
+        fetch('https://api.github.com/repos/haipeng5961/QuickCAD-Release/releases', { headers: { Accept: 'application/vnd.github+json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (list) {
+            if (!Array.isArray(list)) return;
+            var total = 0;
+            for (var i = 0; i < list.length; i++) {
+              var assets = list[i] && list[i].assets;
+              if (!Array.isArray(assets)) continue;
+              for (var j = 0; j < assets.length; j++) {
+                total += Number(assets[j] && assets[j].download_count) || 0;
+              }
+            }
+            if (total > 0) {
+              badge.textContent = '累计下载 ' + total.toLocaleString() + ' 次';
+              badge.style.display = 'inline-flex';
+            }
+          })
+          .catch(function () {});
+      }
     })();
   </script>
 </body>

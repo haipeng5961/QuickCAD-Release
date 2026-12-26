@@ -1,0 +1,45 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.1.4)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create or update Release with QuickCAD.zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [ ! -f QuickCAD.zip ]; then
+            echo "QuickCAD.zip not found"
+            exit 1
+          fi
+          NOTES=""
+          if [ -f version.json ]; then
+            NOTES=$(python3 -c "import json; d=json.load(open('version.json', encoding='utf-8-sig')); print(d.get('notes',''))" 2>/dev/null || true)
+          fi
+          if [ -z "$NOTES" ]; then
+            NOTES="QuickCAD $TAG"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" QuickCAD.zip --clobber
+            gh release edit "$TAG" --title "QuickCAD $TAG" --notes "$NOTES"
+          else
+            gh release create "$TAG" QuickCAD.zip --title "QuickCAD $TAG" --notes "$NOTES"
+          fi
