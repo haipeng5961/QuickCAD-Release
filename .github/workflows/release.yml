@@ -21,13 +21,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Create or update Release with QuickCAD.zip
+      - name: Create or update Release with ZIP asset
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          if [ ! -f QuickCAD.zip ]; then
-            echo "QuickCAD.zip not found"
+          if [ -f QuickCAD-Team.zip ]; then
+            ASSET="QuickCAD-Team.zip"
+            PREFIX="QuickCAD-Team"
+          elif [ -f QuickCAD.zip ]; then
+            ASSET="QuickCAD.zip"
+            PREFIX="QuickCAD"
+          else
+            echo "Release zip not found"
             exit 1
           fi
           NOTES=""
@@ -35,11 +41,11 @@ jobs:
             NOTES=$(python3 -c "import json; d=json.load(open('version.json', encoding='utf-8-sig')); print(d.get('notes',''))" 2>/dev/null || true)
           fi
           if [ -z "$NOTES" ]; then
-            NOTES="QuickCAD $TAG"
+            NOTES="$PREFIX $TAG"
           fi
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" QuickCAD.zip --clobber
-            gh release edit "$TAG" --title "QuickCAD $TAG" --notes "$NOTES"
+            gh release upload "$TAG" "$ASSET" --clobber
+            gh release edit "$TAG" --title "$PREFIX $TAG" --notes "$NOTES"
           else
-            gh release create "$TAG" QuickCAD.zip --title "QuickCAD $TAG" --notes "$NOTES"
+            gh release create "$TAG" "$ASSET" --title "$PREFIX $TAG" --notes "$NOTES"
           fi

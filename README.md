@@ -3,19 +3,19 @@
 一款轻巧、顺手的施工图看图与对比小工具  
 流畅看图 · 高清看表 · 辅助查改图 · 便捷导 T3
 
-![版本](https://img.shields.io/badge/版本-v1.1.4-2f81f7)
+![版本](https://img.shields.io/badge/版本-v1.1.5-2f81f7)
 ![免费无广告](https://img.shields.io/badge/免费无广告-Windows_10%2F11_64位-1f9d6c)
-![体积](https://img.shields.io/badge/安装包-0.81_MB-0ea5e9)
+![体积](https://img.shields.io/badge/安装包-0.88_MB-0ea5e9)
 ![累计下载](https://img.shields.io/github/downloads/haipeng5961/QuickCAD-Release/total?label=累计下载&color=1f9d6c)
 
 ## 立即下载
 
 - **在线下载页（推荐，含完整指引）**：[https://haipeng5961.github.io/QuickCAD-Release/](https://haipeng5961.github.io/QuickCAD-Release/)
-- **直接下载 QuickCAD v1.1.4（0.81 MB）**：[GitHub Release 直链](https://github.com/haipeng5961/QuickCAD-Release/releases/download/v1.1.4/QuickCAD.zip)
-- **国内加速镜像下载**：[镜像直链（下载较慢时使用）](https://ghfast.top/https://github.com/haipeng5961/QuickCAD-Release/releases/download/v1.1.4/QuickCAD.zip)
+- **直接下载 QuickCAD v1.1.5（0.88 MB）**：[GitHub Release 直链](https://github.com/haipeng5961/QuickCAD-Release/releases/download/v1.1.5/QuickCAD.zip)
+- **国内加速镜像下载**：[镜像直链（下载较慢时使用）](https://ghfast.top/https://github.com/haipeng5961/QuickCAD-Release/releases/download/v1.1.5/QuickCAD.zip)
 - **Pages 备用直链**：[QuickCAD.zip](https://haipeng5961.github.io/QuickCAD-Release/QuickCAD.zip)
 
-发布时间：2026-12-26 14:53:48 ｜ Windows 10 / 11 64 位 ｜ 支持软件内自动检测更新
+发布时间：2026-12-27 16:09:05 ｜ Windows 10 / 11 64 位 ｜ 支持软件内自动检测更新
 
 ---
 
@@ -30,13 +30,11 @@
 | 📦 **一键绑定参照导出天正 T3** | 将“绑定外部参照”与“天正导出 T3”合并为一步操作，支持当前图纸及多图批量队列，省去重复手工步骤。 |
 | 🛠️ **常用审图小工具** | 支持细线/原宽一键切换（保留实心箭头）、点选关图层、文字搜索红旗定位，以及长度、面积、半径、弧长、角度常驻标注。 |
 
-## v1.1.4 本版更新内容
+## v1.1.5 本版更新内容
 
-- 新增档位1代码保护（前端JS压缩混淆并内嵌于主程序，C#符号混淆与字符串加密）
-- 外部参照GPU瞬时卸载/恢复（1ms）与增量单参照极速重载/加载
-- 新增「细线/原宽」实时切换开关（快捷键L，默认细线并保留实心箭头）
-- 天正目录支持注册表与AutoCAD Profile自动探测（适配任意自定义安装路径）
-- 欢迎页排版优化、最近打开滚动条、意见反馈与赞赏支持弹窗、顶栏图标精简与版本号前置。
+- 正式接入云端意见反馈通道，软件内提交反馈可一键直达作者收件箱
+- 反馈自动附带脱敏环境诊断信息，便于更快定位图纸与引擎问题
+- 同步优化打包构建与版本更新体验。
 
 > [!NOTE]
 > **使用前提（下载前请确认）**  
